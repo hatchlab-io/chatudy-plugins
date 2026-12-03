@@ -16,7 +16,7 @@ Claude then opens chatudy, where you sign in and approve what Claude may do with
 - `plugins/chatudy`: the plugin. Its README explains what it does and what it sends to chatudy.
 - `.claude-plugin/marketplace.json`: the marketplace that lists it.
 
-Each chatudy release replaces the files here, so a change made directly in this repository does not last. For help, go to https://chatudy.com/support. Privacy policy: https://chatudy.com/privacy. Terms: https://chatudy.com/terms.
+Each chatudy release replaces the files here, so a change made directly in this repository does not last. Setup guide: https://chatudy.com/en/install. Help: https://chatudy.com/en/support. Privacy policy: https://chatudy.com/en/privacy. Terms: https://chatudy.com/en/terms.
 
 ## License
 
