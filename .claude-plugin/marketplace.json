@@ -1,0 +1,15 @@
+{
+  "name": "chatudy",
+  "description": "Save the concepts you choose and review them as flashcards in topic decks.",
+  "owner": {
+    "name": "Hatch Lab",
+    "url": "https://chatudy.com"
+  },
+  "plugins": [
+    {
+      "name": "chatudy",
+      "source": "./plugins/chatudy",
+      "description": "Save the concepts you choose and review them as flashcards in topic decks."
+    }
+  ]
+}

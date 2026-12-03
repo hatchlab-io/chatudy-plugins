@@ -1,0 +1,24 @@
+{
+  "name": "chatudy",
+  "displayName": "chatudy",
+  "version": "0.1.0",
+  "description": "Save the concepts you choose and review them as flashcards in topic decks.",
+  "author": {
+    "name": "Hatch Lab",
+    "url": "https://chatudy.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "flashcards",
+    "study",
+    "spaced repetition",
+    "review"
+  ],
+  "homepage": "https://chatudy.com",
+  "repository": "https://github.com/hatchlab-io/chatudy-plugins",
+  "icon": "./assets/icon.svg",
+  "documentationUrl": "https://chatudy.com/support",
+  "supportUrl": "https://chatudy.com/support",
+  "privacyPolicyUrl": "https://chatudy.com/privacy",
+  "termsOfServiceUrl": "https://chatudy.com/terms"
+}
