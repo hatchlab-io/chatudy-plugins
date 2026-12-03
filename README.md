@@ -6,9 +6,10 @@ This repository is the plugin marketplace for chatudy. chatudy saves the concept
 
 1. In Claude on the web or in the desktop app, open [your plugins](https://claude.ai/customize/plugins/yours) and choose **Add > Add marketplace**.
 2. Enter `hatchlab-io/chatudy-plugins`.
-3. Install **chatudy** from this marketplace, then connect the chatudy connector on the plugin's **Connectors** tab.
+3. Install **chatudy** from this marketplace, then choose **Connect** for the chatudy connector on the plugin's **Connectors** tab.
+4. In the connector settings, choose **Sign in now** and **Use Claude's published identity**, then add it.
 
-The first time Claude uses chatudy, it asks you to sign in to chatudy and approve what Claude may do with your library.
+Claude then opens chatudy, where you sign in and approve what Claude may do with your library.
 
 ## Contents
 

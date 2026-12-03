@@ -6,7 +6,7 @@ chatudy saves the concepts you choose from a conversation as notes and flashcard
 
 ## Use it
 
-After you install the plugin, connect the chatudy connector on the plugin's Connectors tab. The first time Claude uses chatudy, it asks you to sign in to chatudy and approve what Claude may do with your library.
+After you install the plugin, choose Connect for the chatudy connector on the plugin's Connectors tab. In the connector settings, choose Sign in now and Use Claude's published identity. Claude then asks you to sign in to chatudy and approve what Claude may do with your library.
 
 - "Save what I just learned as cards"
 - "Let's study this topic and save notes as we go"
