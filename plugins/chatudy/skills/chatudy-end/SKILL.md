@@ -3,11 +3,11 @@ name: chatudy-end
 description: “chatudy, 공부 끝”(“채터디, 공부 끝”), 끝난 공부의 결과 확인, 보관한 초안이나 보류 항목을 카드로 만들기, “앞으로 저장하지 마”처럼 학습 저장 중단을 요청할 때 사용한다.
 ---
 
-대상의 session_id는 가장 최근 응답의 값을 쓴다. 맥락이 사라졌으면 chatudy_list_sessions(status=active)로 본인 후보를 확인하고 여러 공부가 불분명할 때만 제목과 마지막 저장 시각으로 선택받는다. 최근 기록이라는 이유만으로 임의 종료하지 않는다. 진행 중인 공부가 없으면 이미 끝난 것이다. 가장 최근 공부의 결과를 chatudy_get_session으로 읽어 알리고 새로 시작하지 않는다.
+대상의 session_id는 그 공부의 가장 최근 응답 값을 쓴다. 맥락이 사라졌으면 chatudy_list_sessions(status=active)로 본인 후보를 확인하고 여러 공부가 불분명할 때만 제목과 마지막 저장 시각으로 선택받는다. 최근 기록이라는 이유만으로 임의 종료하지 않는다. 진행 중인 공부가 없으면 이미 끝난 것이다. 가장 최근 공부의 결과를 chatudy_get_session으로 읽어 알리고 새로 시작하지 않는다.
 
 “공부 끝”은 아직 저장하지 않은 현재 개념과 근거 있는 후보만 final_checkpoint에 담아 chatudy_end(session_id, idempotency_key)를 호출한다. 마지막 입력이 없으면 생략한다. expected_revision은 보내지 않아도 된다. 새 요점의 client_item_key와 새 후보의 candidate_key는 세션 전체에서 고유하게 만든다. 짧은 요청별 nonce와 순번 등을 사용하고, 기존 키에 새 내용을 넣지 않는다. 대화 원문·과거 턴·다른 세션 항목·인증정보를 보내거나 보이지 않는 대화를 재구성하지 않는다. 자동으로 닫힌 공부에 저장하지 않은 내용이 남아 있으면 같은 session_id로 final_checkpoint를 보낸다. 서버가 이어지는 기록에 저장하고 닫으며 응답에 continued_from을 담는다.
 
-카드는 저장할 때마다 이미 만들어졌으므로 종료 응답이 최종 결과다. 다시 조회하지 않는다. counts는 이번 공부 전체다. created_cards는 만든 카드이고 그중 needs_review_cards는 확인이 필요한 카드다. duplicate_candidates는 이미 있어서 다시 만들지 않은 카드, 보관한 초안 수는 held_drafts.count(held_drafts가 없으면 0)다. receipt가 있으면 방금 final_checkpoint로 저장한 부분이다. 앞에서 만든 카드를 지금 만든 것처럼 말하지 않는다. 공부를 마쳤다고 알리고 만든 카드 수와 decks의 덱 이름을 한 번에 요약한다. 확인이 필요한 카드와 보관한 초안은 수만 사실대로 덧붙인다. 카드 0장도 그대로 알린다. materialization_status가 queued나 processing일 때만 아직 처리 중이라고 알리고 chatudy_get_session으로 한 번 확인한다. 반복해서 조회하지 않는다. 학습자에게는 세션·체크포인트 같은 말과 영문 상태값을 그대로 말하지 않는다.
+카드는 저장할 때마다 이미 만들어졌으므로 종료 응답이 최종 결과다. 다시 조회하지 않는다. counts는 이번 공부 전체다. created_cards는 만든 카드이고 그중 needs_review_cards는 확인이 필요한 카드다. duplicate_candidates는 이미 있어서 다시 만들지 않은 카드, 보관한 초안 수는 held_drafts.count(held_drafts가 없으면 0)다. receipt가 있으면 방금 final_checkpoint로 저장한 부분이다. 앞에서 만든 카드를 지금 만든 것처럼 말하지 않는다. 공부를 마쳤다고 알리고 만든 카드 수와 decks의 덱 이름을 한 번에 요약한다. created=true인 덱은 새로 만든 덱이라고 알린다. 확인이 필요한 카드와 보관한 초안은 수만 사실대로 덧붙인다. 카드 0장도 그대로 알린다. materialization_status가 queued나 processing일 때만 아직 처리 중이라고 알리고 chatudy_get_session으로 한 번 확인한다. 반복해서 조회하지 않는다. 학습자에게는 세션·체크포인트 같은 말과 영문 상태값을 그대로 말하지 않는다.
 
 held_drafts.delete_after가 있으면 계정 시간대(없으면 Asia/Seoul)의 삭제 날짜를 알린다. 보관한 초안은 chatudy_get_connection_status의 최신 allowance로 언제 카드로 만들 수 있는지 설명한다. cards_remaining=0이면 resets_at의 한국 날짜를 사용한다. 날짜를 추정하거나 삭제 뒤에도 가능하다고 약속하지 않는다. 사용자가 원하면 chatudy_study로 이어간다.
 

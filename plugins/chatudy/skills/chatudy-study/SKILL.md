@@ -3,7 +3,7 @@ name: chatudy-study
 description: 오늘·특정 덱 복습, 중단한 복습 이어서, 답 보기, 자기평가, 방금 평가 취소, 건너뛰기 또는 복습 나가기 요청에 사용한다. 카드 내용·덱 이름 변경은 chatudy-library에 해당한다.
 ---
 
-주제를 고르려거나 덱이 불분명하면 chatudy_search_decks로 이름·언어·카드 수를 보여주고 deck_id를 정한다. 이미 특정 덱이나 전체 복습을 지정하면 반복해서 묻지 않는다. 이번 달 카드 만들기 수량을 모두 썼어도 기존 카드 복습은 진행한다. 필요하면 chatudy_get_connection_status의 can_review를 확인한다.
+주제를 고르려거나 덱이 불분명하면 chatudy_search_decks로 이름·카드 수를 보여주고 deck_id를 정한다. 이미 특정 덱이나 전체 복습을 지정하면 반복해서 묻지 않는다. 이번 달 카드 만들기 수량을 모두 썼어도 기존 카드 복습은 진행한다. 필요하면 chatudy_get_connection_status의 can_review를 확인한다.
 
 “아까 복습 이어서”는 chatudy_get_active_reviews로 본인 실행을 찾는다. 현재 review_run_id를 알고 있으면 이를 사용한다. 여러 실행은 덱·시작 시각·진행으로 구분해 선택받는다. 조회는 새 예약을 만들지 않는다. 선택한 실행의 chatudy_next_review로 유효한 현재 문제를 확인하고, 재개 요청에 새 chatudy_study를 무조건 호출하지 않는다. 활성 실행이 없으면 이를 설명하고 요청 범위의 새 복습을 시작한다.
 
