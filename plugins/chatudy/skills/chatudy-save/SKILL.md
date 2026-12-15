@@ -47,6 +47,8 @@ chatudy_list_profiles에서 요청 주제에 맞는 profile_id를 고른다. 최
 
 카드는 저장 요청 안에서 바로 만들어지며 종료 응답이 최종 결과다. 다시 조회하지 않는다. counts.created_cards는 만든 카드이고 그중 counts.needs_review_cards는 확인이 필요한 카드다. counts.duplicate_candidates는 이미 있어서 다시 만들지 않은 카드, 보관한 초안 수는 held_drafts.count(held_drafts가 없으면 0)다. 이 수를 구분해 한 번에 알리고 0장도 그대로 알린다. 응답의 decks에 있는 덱 이름과 서버가 제공한 웹 링크는 그대로 전하고, created=true인 덱은 새로 만든 덱이라고 알린다. results에서 outcome=revised인 초안은 새 카드가 아니라 앞서 만든 카드를 고친 것이다. materialization_status가 queued나 processing일 때만 아직 처리 중이라고 알리고 chatudy_get_session으로 한 번 확인한다. 반복해서 조회하지 않는다.
 
+최종 저장 결과에 session_url이 있으면 “공부 기록 보기” 링크로 한 번 덧붙인다. 일부만 카드가 됐거나 초안만 보관해 덱이 없어도 같다. 링크 이름은 학습자의 언어로 표시하고 응답에 있는 주소만 그대로 쓴다. 주소가 없으면 추측하지 않는다.
+
 held_drafts.delete_after가 있으면 계정 시간대(없으면 Asia/Seoul)의 삭제 날짜를 알린다. 보관한 초안은 chatudy_get_connection_status의 최신 allowance로 언제 카드로 만들 수 있는지 설명한다. cards_remaining=0이면 resets_at의 한국 날짜를 사용한다. 날짜를 추정하거나 삭제 뒤에도 가능하다고 약속하지 않는다. 나중에 보관한 초안을 카드로 만들어 달라고 하면 chatudy-end 절차를 따르며 새 초안을 제출하지 않는다.
 
 방금 저장한 카드의 답을 고치거나 그 카드를 지워 달라고 하면 이 저장의 session_id와 응답 results의 card_id로 chatudy_revise_card를 호출한다. 결과를 읽고 알리는 방법은 chatudy-start와 같다. 고쳤다고 말하기 전에 outcome을 확인한다.
