@@ -7,6 +7,13 @@ description: “chatudy, 공부 끝”(“채터디, 공부 끝”), 끝난 공�
 
 “공부 끝”은 아직 저장하지 않은 현재 개념과 근거 있는 후보만 final_checkpoint에 담아 chatudy_end(session_id, idempotency_key)를 호출한다. 마지막 입력이 없으면 생략한다. expected_revision은 보내지 않아도 된다. 새 요점의 client_item_key와 새 후보의 candidate_key는 세션 전체에서 고유하게 만든다. 짧은 요청별 nonce와 순번 등을 사용하고, 기존 키에 새 내용을 넣지 않는다. 대화 원문·과거 턴·다른 세션 항목·인증정보를 보내거나 보이지 않는 대화를 재구성하지 않는다. 자동으로 닫힌 공부에 저장하지 않은 내용이 남아 있으면 같은 session_id로 final_checkpoint를 보낸다. 서버가 이어지는 기록에 저장하고 닫으며 응답에 continued_from을 담는다.
 
+이미지 첨부는 학습자가 저장을 요청한 범위에서만 한다.
+
+- 이번 설명에서 이미 살펴본 그래프·도식·사진 중 모양이나 관계를 떠올리는 데 필요한 것만 해당 초안에 자동으로 붙인다. 따로 저장할지 묻지 않는다. 글만 원할 때, 장식용이거나 민감한 자료일 때, 제외한 주제이거나 저장을 중단했을 때는 보내지 않는다. 첨부만을 위해 새로 검색하거나 그리지 않는다.
+- chatudy_prepare_card_image를 쓸 수 있으면 저장 직전에 현재 session_id와 새 idempotency_key로 준비한다. 대화에서 만든 이미지의 실제 파일을 전달할 수 있으면 source=generated와 file을 쓴다. 재사용 가능한 공개 자료는 허용된 출처의 원본 이미지 주소만 source=public과 url로 보낸다. 학습자가 올린 파일은 그 이미지 자체를 저장해 달라고 명시한 경우에만 source=uploaded와 file, confirmed=true로 보낸다.
+- 반환된 image_id를 해당 후보의 front_image 또는 back_image에 {id: image_id, alt: 그림 설명}으로 넣는다. 앞면은 그림을 읽는 문제에만 쓰고 그림과 300자 이내의 대체 문구 모두 정답을 드러내지 않게 한다. 풀이·정답 표시가 있는 그림은 뒷면에 둔다. 같은 그림을 양쪽에 붙이지 않는다.
+- 질문과 답은 그림 없이도 이해되게 쓴다. 도구나 원본이 없거나 준비가 실패하면 글로만 저장한다. 파일 주소·인증정보·이미지 데이터는 노트와 카드에 넣지 않는다. results의 images_attached가 양수인 카드만 첨부됐다고 알린다. 요청한 이미지가 빠지면 그 사실을 알린다.
+
 카드는 저장할 때마다 이미 만들어졌으므로 종료 응답이 최종 결과다. 다시 조회하지 않는다. counts는 이번 공부 전체다. created_cards는 만든 카드이고 그중 needs_review_cards는 확인이 필요한 카드다. duplicate_candidates는 이미 있어서 다시 만들지 않은 카드, 보관한 초안 수는 held_drafts.count(held_drafts가 없으면 0)다. receipt가 있으면 방금 final_checkpoint로 저장한 부분이다. 앞에서 만든 카드를 지금 만든 것처럼 말하지 않는다. 공부를 마쳤다고 알리고 만든 카드 수와 decks의 덱 이름을 한 번에 요약한다. created=true인 덱은 새로 만든 덱이라고 알린다. 확인이 필요한 카드와 보관한 초안은 수만 사실대로 덧붙인다. 카드 0장도 그대로 알린다. materialization_status가 queued나 processing일 때만 아직 처리 중이라고 알리고 chatudy_get_session으로 한 번 확인한다. 반복해서 조회하지 않는다. 학습자에게는 세션·체크포인트 같은 말과 영문 상태값을 그대로 말하지 않는다.
 
 held_drafts.delete_after가 있으면 계정 시간대(없으면 Asia/Seoul)의 삭제 날짜를 알린다. 보관한 초안은 chatudy_get_connection_status의 최신 allowance로 언제 카드로 만들 수 있는지 설명한다. cards_remaining=0이면 resets_at의 한국 날짜를 사용한다. 날짜를 추정하거나 삭제 뒤에도 가능하다고 약속하지 않는다. 사용자가 원하면 chatudy_study로 이어간다.
