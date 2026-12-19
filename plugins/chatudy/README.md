@@ -1,6 +1,6 @@
 # chatudy
 
-Keep learning with AI. chatudy takes care of the review.
+Keep learning with AI. chatudy keeps track of what to review.
 
 chatudy saves the concepts you choose from a conversation as notes and flashcards in topic decks, then brings them back one question at a time when they are due. Your own rating of each answer sets the next review.
 
@@ -10,7 +10,7 @@ After you install the plugin, choose Connect for the chatudy connector on the pl
 
 - "Save what I just learned as cards"
 - "Let's study this topic and save notes as we go"
-- "Quiz me on today's review"
+- "Quiz me on the cards due today"
 
 When a question is due, chatudy shows the front of the card. Ask to see the answer, then rate how well you recalled it. You can also review and edit your cards in your chatudy library on the web.
 
