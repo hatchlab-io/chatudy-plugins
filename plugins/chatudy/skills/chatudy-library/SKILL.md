@@ -1,6 +1,6 @@
 ---
 name: chatudy-library
-description: chatudy 덱·카드를 찾거나 덱 이름 변경, 카드 답·문제·해설 수정, 확인 필요 카드 확정 또는 복습 제외를 요청할 때 사용한다. 단순 복습은 chatudy-study에, 지금 하는 공부에서 방금 만든 카드를 고치거나 지우는 요청은 chatudy-start에 해당한다.
+description: Use when the learner asks to find chatudy decks or cards, rename a deck, edit a card’s question, answer or explanation, or confirm a card that needs checking or leave it out of reviews. A plain review belongs to chatudy-study. Fixing or deleting a card just made in the current study belongs to chatudy-start.
 ---
 
 chatudy_search_decks로 사용자가 지목한 덱을 찾는다. 여러 후보만 이름·카드 수로 구분해 선택받는다. 결과의 웹 링크는 서버가 제공한 경우 그대로 사용한다. 덱 목록만 보는 작업에 편집 권한을 요구하지 않는다.

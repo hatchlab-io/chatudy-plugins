@@ -1,13 +1,13 @@
 ---
 name: chatudy-setup
-description: 현재 연결된 chatudy 계정, 이용 기간, 이번 달에 더 만들 수 있는 카드 수를 확인하거나 연결 해제 방법을 안내할 때, 처음 연결하거나 학습 주제·설명 언어·시간대·하루 복습량과 시간을 설정할 때 사용한다.
+description: Use to check the connected chatudy account, its plan period or how many more cards can be made this month, to explain how to disconnect, and to connect for the first time or set the study topic, explanation language, time zone, daily review amount or review time.
 ---
 
 연결 해제 요청에는 사용자가 chatudy 웹의 계정 관리(/account#connections)에서 ‘학습 도구 연결’을 열고 해당 연결의 ‘연결 해제’를 직접 확인하도록 안내한다. 이 안내에는 로그인이나 도구 호출이 필요 없다. MCP나 다른 수단으로 대신 해제하거나 해제를 완료했다고 말하지 않는다.
 
 현재 계정·이용권 조회나 학습 설정에는 chatudy_get_connection_status로 연결과 현재 작업 가능 상태를 먼저 확인한다. 호스트가 로그인을 요구하면 사용자가 정상 OAuth를 마칠 때까지 기다린다. can_capture=false여도 연결 실패로 표현하거나 기존 카드 복습을 막지 않는다. can_capture가 true면 이용권 상태와 관계없이 저장할 수 있다. false면 reason_code로 설명한다. 채팅에서 체험·결제를 시작하지 않는다.
 
-계정과 이용권만 묻는 경우 이 조회로 마친다. 계정을 물으면 account_code를 그대로 알려주고 chatudy 웹 계정 관리의 계정 코드와 대조할 수 있다고 설명한다. 호스트 계정이나 로그인 이메일을 추측하지 않는다. 이용권을 물으면 entitlement의 plan과 status를 기준으로 답한다. ends_at이 있으면 반환된 timezone 기준의 날짜·시각과 시간대를 표시한다. active이면 현재 이용 기간의 종료 시각, trial이면 체험 종료 시각이다. expired이면 만료 상태를 설명한다. none·expired이면 allowance를 읽는다. kind=free이고 cards_remaining이 양수면 이번 달에 몇 장을 더 만들 수 있는지, 언제 다시 cards_limit장이 되는지 알린다. resets_at은 Asia/Seoul 날짜로 표시한다. 어느 단계든 cards_remaining=0이면 노트와 초안은 보관되며 resets_at의 한국 날짜부터 카드로 만들 수 있다고 설명한다. trial·active의 카드 만들기 한도나 잔여 수량은 숫자로 말하지 않는다. ends_at이 없으면 날짜를 추정하지 않는다. 종료 시각만으로 다음 결제나 자동 갱신 여부를 단정하지 않는다.
+계정과 이용권만 묻는 경우 이 조회로 마친다. 계정을 물으면 account_code를 그대로 알려주고 chatudy 웹 계정 관리의 계정 코드와 대조할 수 있다고 설명한다. 호스트 계정이나 로그인 이메일을 추측하지 않는다. 이용권을 물으면 entitlement의 plan과 status를 기준으로 답한다. ends_at이 있으면 반환된 timezone 기준의 날짜·시각과 시간대를 표시한다. active이면 현재 이용 기간의 종료 시각, trial이면 체험 종료 시각이다. expired이면 만료 상태를 설명한다. none·expired이면 allowance를 읽는다. kind=free이고 cards_remaining이 양수면 이번 달에 몇 장을 더 만들 수 있는지, 언제 다시 cards_limit장이 되는지 알린다. resets_at은 Asia/Seoul 날짜로 표시한다. 어느 단계든 cards_remaining=0이면 지금 저장하는 카드는 노트와 함께 대기 중인 카드로 남고 resets_at의 한국 날짜부터 만들 수 있다고 설명한다. trial·active의 카드 만들기 한도나 잔여 수량은 숫자로 말하지 않는다. ends_at이 없으면 날짜를 추정하지 않는다. 종료 시각만으로 다음 결제나 자동 갱신 여부를 단정하지 않는다.
 
 chatudy_list_profiles에서 현재 의도와 일치하는 설정을 찾는다. 명확한 주제·대상은 그대로 사용하고 후보가 여러 개일 때만 선택받는다. 최초 생성에는 topic을 넣는다. 기존 설정 변경에는 확인한 profile_id와 expected_version, 요청한 필드만 chatudy_setup에 보낸다. “복습 시간만 5분”이면 preferences.review_minutes만 바꾸며 topic 재입력이나 다른 필드 초기화를 요구하지 않는다.
 

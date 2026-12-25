@@ -1,6 +1,6 @@
 ---
 name: chatudy-study
-description: 오늘·특정 덱 복습, 중단한 복습 이어서, 답 보기, 자기평가, 방금 평가 취소, 건너뛰기 또는 복습 나가기 요청에 사용한다. 카드 내용·덱 이름 변경은 chatudy-library에 해당한다.
+description: Use to review cards due today or in a chosen deck, such as “quiz me on today’s cards”, to resume an interrupted review, show an answer, record a self-rating, undo the last rating, skip a question or leave the review. Changing card content or a deck name belongs to chatudy-library.
 ---
 
 덱을 고르려거나 말한 덱이 불분명하면 chatudy_search_decks로 이름·카드 수를 보여주고 deck_id를 정한다. 덱을 이미 말했으면 반복해서 묻지 않는다. 덱을 말하지 않으면(“오늘 복습할 문제 내줘”) 묻지 않고 deck_id 없이 시작한다. 서버가 오늘 먼저 볼 덱 하나로 시작하며 여러 덱을 섞지 않는다. 시작하면 attempt.deck_name으로 덱 이름을 알리고, 그 덱이 끝나면 chatudy_search_decks(available=true)로 남은 덱을 보여주고 다음 덱을 고르게 한다. 이번 달 카드 만들기 수량을 모두 썼어도 기존 카드 복습은 진행한다. 필요하면 chatudy_get_connection_status의 can_review를 확인한다.

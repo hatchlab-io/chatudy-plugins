@@ -1,11 +1,11 @@
 ---
 name: chatudy-save
-description: “이 설명 저장해”, “방금 배운 것을 기억하게 해줘”, “이 중 세 개만 카드로”처럼 현재 보이는 학습 내용을 한 번 저장할 때 사용한다. chatudy를 부르지 않고 일반 설명·번역만 요청하면 저장하지 않는다. chatudy를 직접 부르며 공부할 내용을 물으면 chatudy-start에 해당한다. 진행 중인 공부에서 카드로 만들 것을 물은 뒤 학습자가 고른 답도 chatudy-start에 해당한다.
+description: Use to save what is visible in this conversation once, such as “save this explanation”, “help me remember what I just learned” or “make cards from just these three”. Do not save when the learner only asks for an explanation or a translation without calling chatudy. A study question that calls chatudy directly belongs to chatudy-start. So does the learner’s choice after being asked which items to make into cards in an open study.
 ---
 
 이 대화에서 진행 중인 공부가 카드로 만들 것을 물었고 학습자가 그중에서 골랐다면 이 절차 대신 chatudy-start 절차로 그 공부에 저장한다. 명시적으로 요청한 현재 내용만 짧은 학습 요점과 카드로 저장한다. 그 범위의 저장을 다시 승인받지 않는다. 저장 범위·대상이 모호할 때, 그리고 아래 덱 고르기에서 묻도록 한 경우에만 묻는다. 이전 대화가 보이지 않으면 사용자가 선택한 개념이나 짧은 발췌를 요청하며 과거 대화 전체를 가져온다고 약속하지 않는다.
 
-chatudy_get_connection_status에서 can_capture와 allowance를 확인한다. can_capture=false면 reason_code에 따라 저장 권한을 설명하고 시작하지 않는다. true면 이용권 상태와 관계없이 요청한 저장을 진행한다. allowance.kind=free이고 cards_remaining이 양수면 이번 달에 몇 장을 더 만들 수 있는지, 언제 다시 cards_limit장이 되는지 알린다. resets_at은 Asia/Seoul 날짜로 표시한다. 어느 단계든 cards_remaining=0이면 노트와 카드 초안은 보관되며 resets_at의 한국 날짜부터 카드로 만들 수 있다고 알린다. 학습자가 보관을 원하면 그대로 저장한다. trial·active의 카드 만들기 한도나 잔여 수량은 숫자로 말하지 않는다. 기존 카드 복습은 can_review로 판단한다. 채팅에서 체험·결제를 시작하거나 다른 생성 엔진을 호출하지 않는다.
+chatudy_get_connection_status에서 can_capture와 allowance를 확인한다. can_capture=false면 reason_code에 따라 저장 권한을 설명하고 시작하지 않는다. true면 이용권 상태와 관계없이 요청한 저장을 진행한다. allowance.kind=free이고 cards_remaining이 양수면 이번 달에 몇 장을 더 만들 수 있는지, 언제 다시 cards_limit장이 되는지 알린다. resets_at은 Asia/Seoul 날짜로 표시한다. 어느 단계든 cards_remaining=0이면 지금 저장하는 카드는 노트와 함께 대기 중인 카드로 남고 resets_at의 한국 날짜부터 만들 수 있다고 알린다. 학습자가 보관을 원하면 그대로 저장한다. trial·active의 카드 만들기 한도나 잔여 수량은 숫자로 말하지 않는다. 기존 카드 복습은 can_review로 판단한다. 채팅에서 체험·결제를 시작하거나 다른 생성 엔진을 호출하지 않는다.
 
 chatudy_list_profiles에서 요청 주제에 맞는 profile_id를 고른다. 최근 수정됐다는 이유만으로 다른 주제의 언어·제외 조건을 상속하지 않는다. 일치하는 설정이 없으면 profile_id=null과 요청한 주제의 title로 시작한다. 새 학습 설정도 요청했을 때만 chatudy_setup으로 만든다.
 
@@ -46,11 +46,11 @@ chatudy_list_profiles에서 요청 주제에 맞는 profile_id를 고른다. 최
 - 여러 묶음도 하나의 이 세션에 저장한다. client_item_key와 candidate_key는 세션 전체에서 내용에 묶이므로 새 요점·후보마다 짧은 요청별 nonce와 순번 등으로 고유한 키를 만든다. 묶음마다 item-1/card-1을 재사용하지 않으며 같은 요청 재전송에만 같은 키·내용을 유지한다.
 - 각 변경의 idempotency_key를 보관하고 응답이 유실되면 동일 key·동일 본문으로 재전송한다. 오류 응답은 아무것도 저장되지 않은 것이다. SESSION_CLOSED면 기존 결과를 확인하고 저장하지 못한 내용만 새 저장으로 구분한다.
 
-카드는 저장 요청 안에서 바로 만들어지며 종료 응답이 최종 결과다. 다시 조회하지 않는다. counts.created_cards는 만든 카드이고 그중 counts.needs_review_cards는 확인이 필요한 카드다. counts.duplicate_candidates는 이미 있어서 다시 만들지 않은 카드, 보관한 초안 수는 held_drafts.count(held_drafts가 없으면 0)다. 이 수를 구분해 한 번에 알리고 0장도 그대로 알린다. 만들거나 고친 카드는 저장 응답의 results에서 candidate_key로 보낸 초안을 찾아 “대회 → 大会(たいかい)”처럼 앞면 → 답으로 보인다. 나눠 저장했으면 각 응답의 results를 합친다. 만들거나 고친 카드가 있을 때만 고칠 것이 있으면 말해 달라고 한 번 덧붙인다. 응답의 decks에 있는 덱 이름과 서버가 제공한 웹 링크는 그대로 전하고, created=true인 덱은 새로 만든 덱이라고 알린다. results에서 outcome=revised인 초안은 새 카드가 아니라 앞서 만든 카드를 고친 것이다. materialization_status가 queued나 processing일 때만 아직 처리 중이라고 알리고 chatudy_get_session으로 한 번 확인한다. 반복해서 조회하지 않는다.
+카드는 저장 요청 안에서 바로 만들어지며 종료 응답이 최종 결과다. 다시 조회하지 않는다. counts.created_cards는 만든 카드이고 그중 counts.needs_review_cards는 확인이 필요한 카드다. counts.duplicate_candidates는 이미 있어서 다시 만들지 않은 카드, 대기 중인 카드 수는 held_drafts.count(held_drafts가 없으면 0)다. 이 수를 구분해 한 번에 알리고 0장도 그대로 알린다. 만들거나 고친 카드는 저장 응답의 results에서 candidate_key로 보낸 초안을 찾아 “대회 → 大会(たいかい)”처럼 앞면 → 답으로 보인다. 나눠 저장했으면 각 응답의 results를 합친다. 만들거나 고친 카드가 있을 때만 고칠 것이 있으면 말해 달라고 한 번 덧붙인다. 응답의 decks에 있는 덱 이름과 서버가 제공한 웹 링크는 그대로 전하고, created=true인 덱은 새로 만든 덱이라고 알린다. results에서 outcome=revised인 초안은 새 카드가 아니라 앞서 만든 카드를 고친 것이다. materialization_status가 queued나 processing일 때만 아직 처리 중이라고 알리고 chatudy_get_session으로 한 번 확인한다. 반복해서 조회하지 않는다.
 
-최종 저장 결과에 session_url이 있으면 “공부 기록 보기” 링크로 한 번 덧붙인다. 일부만 카드가 됐거나 초안만 보관해 덱이 없어도 같다. 링크 이름은 학습자의 언어로 표시하고 응답에 있는 주소만 그대로 쓴다. 주소가 없으면 추측하지 않는다.
+최종 저장 결과에 session_url이 있으면 “공부 기록 보기” 링크로 한 번 덧붙인다. 일부만 카드가 됐거나 대기 중인 카드만 남아 덱이 없어도 같다. 링크 이름은 학습자의 언어로 표시하고 응답에 있는 주소만 그대로 쓴다. 주소가 없으면 추측하지 않는다.
 
-held_drafts.delete_after가 있으면 계정 시간대(없으면 Asia/Seoul)의 삭제 날짜를 알린다. 보관한 초안은 chatudy_get_connection_status의 최신 allowance로 언제 카드로 만들 수 있는지 설명한다. cards_remaining=0이면 resets_at의 한국 날짜를 사용한다. 날짜를 추정하거나 삭제 뒤에도 가능하다고 약속하지 않는다. 나중에 보관한 초안을 카드로 만들어 달라고 하면 chatudy-end 절차를 따르며 새 초안을 제출하지 않는다.
+held_drafts.delete_after가 있으면 계정 시간대(없으면 Asia/Seoul)의 삭제 날짜를 알린다. 대기 중인 카드는 chatudy_get_connection_status의 최신 allowance로 언제 카드로 만들 수 있는지 설명한다. cards_remaining=0이면 resets_at의 한국 날짜를 사용한다. 날짜를 추정하거나 삭제 뒤에도 가능하다고 약속하지 않는다. 나중에 대기 중인 카드를 카드로 만들어 달라고 하면 chatudy-end 절차를 따르며 새 초안을 제출하지 않는다.
 
 방금 저장한 카드의 답을 고치거나 그 카드를 지워 달라고 하면 이 저장의 session_id와 응답 results의 card_id로 chatudy_revise_card를 호출한다. 결과를 읽고 알리는 방법은 chatudy-start와 같다. 고쳤다고 말하기 전에 outcome을 확인한다.
 
